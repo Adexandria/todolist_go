@@ -33,3 +33,4 @@ A RESTful task-management API written in Go, with JWT authentication, role-based
 - [ ] Dockerfile and CI pipeline (GitHub Actions: build, vet, test)
 - [x] Pagination for task listing
 - [x] Environment-based configuration (port, JWT secret, database path)
+- [ ] Connect to the text summarizer AI models using REST API (Check out [text_summarizer](https://github.com/Adexandria/text_summarizer) )
