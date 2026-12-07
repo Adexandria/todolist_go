@@ -26,7 +26,7 @@ func registerRoutes(router *gin.Engine, tasks *handlers.Handler,
 	anonymous.POST("/tasks", tasks.CreateTask)
 	anonymous.GET("/tasks/filter", tasks.FilterTasks)
 	anonymous.GET("/tasks/search", tasks.SearchByTask)
-	anonymous.GET("/tasks/:id", tasks.GetTaskById)
+	anonymous.GET("/tasks/:id", tasks.GetTaskByID)
 	anonymous.PUT("/tasks/:id", tasks.UpdateTask)
 	anonymous.DELETE("/tasks/:id", tasks.DeleteTask)
 
@@ -56,8 +56,8 @@ func registerRoutes(router *gin.Engine, tasks *handlers.Handler,
 	user.PUT("/account/username", users.UpdateUsername)
 
 	// admin
-	admin.GET("/admin/users/:id", users.GetUserById)
-	admin.DELETE("/admin/users/:id", users.DeleteUserById)
+	admin.GET("/admin/users/:id", users.GetUserByID)
+	admin.DELETE("/admin/users/:id", users.DeleteUserByID)
 	admin.PUT("/admin/users/:id/disable-lockout", users.DisableUserLockout)
 	admin.POST("/admin/create", users.CreateAdmin)
 	admin.POST("/admin/roles", users.ChangeRole)

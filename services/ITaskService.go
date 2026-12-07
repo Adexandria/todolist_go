@@ -23,7 +23,7 @@ type TaskService interface {
 	GetAllTasks(userId int, page int, pageSize int) models.PaginatedDTO
 
 	// Retrieves a task by its ID
-	GetTaskById(userId int, id int) models.TaskDTO
+	GetTaskByID(userId int, id int) models.TaskDTO
 
 	// Retrieves tasks based on the specified month and year with pagination
 	GetTaskByMonthAndYear(userId int, month int, year int, page int, pageSize int) models.PaginatedDTO

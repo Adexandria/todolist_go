@@ -84,7 +84,7 @@ func (t *taskService) GetAllTasks(userId int, page int, pageSize int) models.Pag
 }
 
 // Retrieves a task by its id
-func (t *taskService) GetTaskById(userId int, id int) models.TaskDTO {
+func (t *taskService) GetTaskByID(userId int, id int) models.TaskDTO {
 	currentTask := t.repo.Get(userId, id)
 
 	var dueDate string

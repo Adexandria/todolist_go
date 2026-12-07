@@ -47,7 +47,7 @@ func TestGetCurrentTasks(t *testing.T) {
 
 	useCase := services.NewTaskService(database)
 
-	currentTask := useCase.GetTaskById(1, 1)
+	currentTask := useCase.GetTaskByID(1, 1)
 
 	assert.Equal(t, strconv.Itoa(int(dto.ID)), currentTask.ID)
 	assert.Equal(t, dto.Name, currentTask.Name)

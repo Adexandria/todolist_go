@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// UserHandler handles user-related requests.
 type UserHandler struct {
 	IUserService           services.UserService
 	IAuthenticationService services.AuthenticationService
@@ -21,6 +22,7 @@ type UserHandler struct {
 	IEmailService          services.EmailService
 }
 
+// UserHandlerCon is a constructor for UserHandler.
 func UserHandlerCon(userService services.UserService, authenticationService services.AuthenticationService,
 	validator Utilities.Validator, emailService services.EmailService) *UserHandler {
 	return &UserHandler{IUserService: userService,
@@ -487,8 +489,8 @@ func (handler *UserHandler) UpdateUsername(c *gin.Context) {
 
 // --- Administrative Actions ---
 
-// GetUserById retrieves user profile by ID (Admin only)
-func (handler *UserHandler) GetUserById(c *gin.Context) {
+// GetUserByID retrieves user profile by ID (Admin only)
+func (handler *UserHandler) GetUserByID(c *gin.Context) {
 	id := c.Param("id")
 
 	verificationResult := handler.IValidator.IsNullOrEmpty(id).Verify()
@@ -555,16 +557,16 @@ func (handler *UserHandler) DisableUserLockout(c *gin.Context) {
 // DisableUserTwoFactorAuthentication disables 2FA for a user using admin privileges
 func (handler *UserHandler) DisableUserTwoFactorAuthentication(c *gin.Context) {
 	id := c.Param("id")
-	userId, _ := strconv.Atoi(id)
+	userID, _ := strconv.Atoi(id)
 
-	result := handler.IAuthenticationService.DisableTwoFactorAuthentication(userId)
+	result := handler.IAuthenticationService.DisableTwoFactorAuthentication(userID)
 	c.JSON(result.StatusCode, result)
 }
 
-// DeleteUserById deletes a user account by ID (Admin only)
-func (handler *UserHandler) DeleteUserById(c *gin.Context) {
-	userId := c.Param("id")
-	id, _ := strconv.Atoi(userId)
+// DeleteUserByID deletes a user account by ID (Admin only)
+func (handler *UserHandler) DeleteUserByID(c *gin.Context) {
+	userIDStr := c.Param("id")
+	id, _ := strconv.Atoi(userIDStr)
 
 	result := handler.IUserService.DeleteUser(id)
 	c.JSON(result.StatusCode, result)
