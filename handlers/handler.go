@@ -4,6 +4,7 @@ import (
 	"SM/models"
 	"SM/repositories/Utilities"
 	"SM/services"
+	"log/slog"
 	"net/http"
 	"strconv"
 
@@ -12,12 +13,14 @@ import (
 
 type Handler struct {
 	Service services.TaskService
+	Log     *slog.Logger
 }
 
 // Constructor function to instantiate with the TaskService dependency injected
-func TaskHandler(service services.TaskService) *Handler {
+func TaskHandler(service services.TaskService, jsonHandler *slog.JSONHandler) *Handler {
 	return &Handler{
 		Service: service,
+		Log:     slog.New(jsonHandler),
 	}
 }
 
@@ -35,6 +38,24 @@ func (h *Handler) GetTaskById(c *gin.Context) {
 		c.JSON(http.StatusNotFound, services.NotFoundResult("Task Not Found"))
 		return
 	}
+	if currentTask.Description != "" {
+		text := currentTask.Name + ":" + currentTask.Description
+		summarizedText, err := services.GetSummarizer(text)
+		if err != nil {
+			h.Log.Warn("Error getting summarizer for task %s", id)
+		}
+		newSummarizedTask := models.TaskAIDTO{
+			ID:          currentTask.ID,
+			Name:        currentTask.Name,
+			Description: currentTask.Description,
+			Summary:     summarizedText,
+			CreatedDate: currentTask.CreatedDate,
+			DueDate:     currentTask.DueDate,
+		}
+		c.JSON(http.StatusOK, newSummarizedTask)
+		return
+	}
+
 	c.JSON(http.StatusOK, services.SuccessDataResult(currentTask))
 }
 

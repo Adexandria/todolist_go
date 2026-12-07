@@ -29,6 +29,15 @@ type TaskDTO struct {
 	CreatedDate string `json:"created_date"`
 }
 
+type TaskAIDTO struct {
+	ID          string `json:"id"`
+	Summary     string `json:"summary"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	DueDate     string `json:"due_date"`
+	CreatedDate string `json:"created_date"`
+}
+
 // Data Transfer Object (DTO) for representing a task in paginated API responses
 type TaskPaginationDTO struct {
 	ID          string `json:"id"`
