@@ -27,6 +27,8 @@ paths:
             description: Id of the task
       summary: "Get a particular task by id"
       operationId: "GetTaskById"
+      security:
+        - BearerAuth: [ ]
       responses:
         '200':
           description: "A task"
@@ -45,6 +47,8 @@ paths:
         - Tasks
       summary: "Updates a particular task"
       operationId: "UpdateTask"
+      security:
+        - BearerAuth: [ ]
       parameters:
         - name: id
           in: path
@@ -93,6 +97,8 @@ paths:
         - Tasks
       summary: "Deletes a particular task"
       operationId: "DeleteTask"
+      security:
+        - BearerAuth: [ ]
       parameters:
         - name: id
           in: path
@@ -126,6 +132,8 @@ paths:
         - Tasks
       summary: "Get tasks by page and page size"
       operationId: "GetAllTasks"
+      security:
+        - BearerAuth: [ ]
       parameters:
         - name: page
           in: query
@@ -151,6 +159,8 @@ paths:
         - Tasks
       summary: "Creates a new task"
       operationId: "CreateTask"
+      security:
+        - BearerAuth: [ ]
       requestBody:
         content:
           application/json:
@@ -186,6 +196,8 @@ paths:
         - Tasks
       summary: "Get Tasks by filter either by year, month and day"
       operationId: "FilterTasks"
+      security:
+        - BearerAuth: [ ]
       parameters:
         - name: page
           in: query
@@ -231,6 +243,8 @@ paths:
         - Tasks
       summary: "Search tasks by name"
       operationId: "SearchByTask"
+      security:
+        - BearerAuth: [ ]
       parameters:
         - name: page
           in: query
