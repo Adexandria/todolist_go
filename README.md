@@ -10,6 +10,7 @@ A RESTful task-management API written in Go, with JWT authentication, role-based
 - API-first documentation: OpenAPI spec served alongside an interactive Swagger UI; oapi-codegen is configured for generating types and Gin server code from the spec.
 - Structured logging via the standard library's log/slog (JSON output).
 - Zero-setup persistence: GORM with a pure-Go SQLite driver (no CGO required).
+- Integrates a fine-tuned [text_summarizer](https://github.com/Adexandria/text_summarizer) to summary the task
 
 
 ## Project Structure
